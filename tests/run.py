@@ -17,20 +17,32 @@ cases = [
     ("Five-policy comparison", "--compare -q 2", "rr-worked", "compare"),
 ]
 
-failed = 0
-for label, options, workload, reference in cases:
-    command = ["./minios", "sched", *options.split(), f"tests/sched-{workload}.txt"]
-    expected = Path(f"tests/sched-{reference}.expected").read_text(encoding="utf-8")
+
+def check_case(label, command, code, stdout, stderr):
     try:
         result = subprocess.run(command, capture_output=True, text=True, timeout=30)
-        passed = result.returncode == 0 and result.stdout == expected and not result.stderr
+        passed = (result.returncode, result.stdout, result.stderr) == (code, stdout, stderr)
         if not passed:
-            print(f"Exit {result.returncode}\nExpected:\n{expected}Actual:\n{result.stdout}{result.stderr}")
+            print(f"Expected: exit={code}, stdout={stdout!r}, stderr={stderr!r}")
+            print(f"Actual: exit={result.returncode}, stdout={result.stdout!r}, stderr={result.stderr!r}")
     except (OSError, subprocess.TimeoutExpired) as error:
         print(error)
         passed = False
     print(f"{'PASS' if passed else 'FAIL'}: {label}")
-    failed += not passed
+    return passed
 
-print(f"{len(cases) - failed}/{len(cases)} passed")
-sys.exit(1 if failed else 0)
+
+results = []
+for label, options, workload, reference in cases:
+    command = ["./minios", "sched", *options.split(), f"tests/sched-{workload}.txt"]
+    expected = Path(f"tests/sched-{reference}.expected").read_text(encoding="utf-8")
+    results.append(check_case(label, command, code=0, stdout=expected, stderr=""))
+
+results.append(check_case(
+    "Reject workload ending in I/O",
+    ["./minios", "sched", "-a", "fcfs", "tests/sched-invalid-last-io.txt"],
+    code=1, stdout="", stderr="Invalid process row\n",
+))
+
+print(f"{sum(results)}/{len(results)} passed")
+sys.exit(0 if all(results) else 1)
