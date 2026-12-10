@@ -5,6 +5,7 @@ import sys
 
 cases = [
     ("FCFS I/O", "-a fcfs", "io", "io"),
+    ("Accept workload ending in CPU after I/O", "-a fcfs --csv", "valid-last-cpu", "valid-last-cpu.csv"),
     ("FCFS CSV", "-a fcfs --csv", "io", "io.csv"),
     ("FCFS transitions", "-a fcfs --trace", "io", "io.trace"),
     ("SJF selection", "-a sjf", "sjf", "sjf"),
