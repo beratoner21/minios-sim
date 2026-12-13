@@ -79,3 +79,18 @@ reproduce circular wait. The watchdog reports held and awaited forks and
 returns 2 after two seconds without progress. Ordered acquisition prevents
 a cycle. The waiter leaves one seat free. Neither guarantees FIFO fairness.
 Compare the individual longest waits, which can vary between runs.
+
+## B4 — Variant and smokers
+
+Assigned picks: v=26, mlfq, smokers, next, lfu. Only smokers is due in M2.
+The commands below use the **course example** for the generator.
+
+    ./minios variant 220201047
+    ./minios variant 220201047 --workload
+    ./minios variant 220201047 --refs
+    ./minios sync smokers -n 12 --seed 7
+
+The agent selects two distinct ingredients and signals the one worker
+holding the missing ingredient. It waits for acknowledgement before
+starting the next round. Workers never compete for partial pairs.
+The other synchronization variants return status 1 (not implemented).

@@ -1,6 +1,8 @@
 #include "sync/race.h"
 #include "sync/pc.h"
 #include "sync/philo.h"
+#include "sync/smokers.h"
+#include "variant.h"
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -349,6 +351,15 @@ int main(int argc, char *argv[])
         return pc_command(argc, argv);
     if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "philo"))
         return philo_command(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "smokers"))
+        return smokers_command(argc, argv);
+    if (argc >= 2 && !strcmp(argv[1], "variant"))
+        return variant_command(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "sync") &&
+        (!strcmp(argv[2], "rw") || !strcmp(argv[2], "barber"))) {
+        fputs("not implemented\n", stderr);
+        return 1;
+    }
 
     int csv = 0;
     int show_trace = 0;
