@@ -94,3 +94,14 @@ The agent selects two distinct ingredients and signals the one worker
 holding the missing ingredient. It waits for acknowledgement before
 starting the next round. Workers never compete for partial pairs.
 The other synchronization variants return status 1 (not implemented).
+
+## C1 — Banker
+
+    ./minios deadlock bank tests/deadlock/bank.txt
+
+Use a line with process and resource counts, then Total, the Max rows,
+and the Allocation rows in process order. Optional REQ T0 ... rows follow.
+Blank lines and # comments are ignored. T0 is the first process. The safety
+pass restarts from T0 after each choice. A grant is committed only if the
+tentative state admits a complete sequence. The check case includes the
+three course requests, a request above need, and a grant after denial.

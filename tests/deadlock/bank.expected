@@ -1,0 +1,13 @@
+Available: 3 3 2
+Need:
+T0 7 4 3
+T1 1 2 2
+T2 6 0 0
+T3 0 1 1
+T4 4 3 1
+Safe sequence: T1 T3 T0 T2 T4
+GRANTED
+WAIT: resources not available
+DENIED: unsafe state
+DENIED: exceeds need
+GRANTED

@@ -1,0 +1,20 @@
+# Processes and resources
+5 3
+10 5 7
+# Max
+7 5 3
+3 2 2
+9 0 2
+2 2 2
+4 3 3
+# Allocation
+0 1 0
+2 0 0
+3 0 2
+2 1 1
+0 0 2
+REQ T1 1 0 2
+REQ T4 3 3 0
+REQ T0 0 2 0
+REQ T1 1 0 0
+REQ T1 0 2 0

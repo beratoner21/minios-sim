@@ -3,6 +3,7 @@
 #include "sync/philo.h"
 #include "sync/smokers.h"
 #include "variant.h"
+#include "deadlock/bank.h"
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -360,6 +361,8 @@ int main(int argc, char *argv[])
         fputs("not implemented\n", stderr);
         return 1;
     }
+    if (argc >= 3 && !strcmp(argv[1], "deadlock") && !strcmp(argv[2], "bank"))
+        return bank_command(argc, argv);
 
     int csv = 0;
     int show_trace = 0;
