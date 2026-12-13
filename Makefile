@@ -15,6 +15,7 @@ test: minios
 	python3 tests/b3.py
 	python3 tests/b4.py
 	python3 tests/c1.py
+	python3 tests/c2.py
 
 minios-tsan: $(SOURCES) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -g -O1 -fsanitize=thread -fno-pie -no-pie $(SOURCES) -o $@

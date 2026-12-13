@@ -1,0 +1,7 @@
+Deadlocked: T0 T1 T2 T3
+Victim: T2 released 0 0 1 0
+Available: 0 0 1 0
+Deadlocked: T0 T1
+Victim: T1 released 0 1 0 0
+Available: 0 1 1 0
+NO DEADLOCK

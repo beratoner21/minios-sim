@@ -4,6 +4,7 @@
 #include "sync/smokers.h"
 #include "variant.h"
 #include "deadlock/bank.h"
+#include "deadlock/detect.h"
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -363,6 +364,8 @@ int main(int argc, char *argv[])
     }
     if (argc >= 3 && !strcmp(argv[1], "deadlock") && !strcmp(argv[2], "bank"))
         return bank_command(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "deadlock") && !strcmp(argv[2], "detect"))
+        return detect_command(argc, argv);
 
     int csv = 0;
     int show_trace = 0;

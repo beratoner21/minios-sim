@@ -105,3 +105,16 @@ Blank lines and # comments are ignored. T0 is the first process. The safety
 pass restarts from T0 after each choice. A grant is committed only if the
 tentative state admits a complete sequence. The check case includes the
 three course requests, a request above need, and a grant after denial.
+
+## C2 — Detection and recovery
+
+    ./minios deadlock detect tests/deadlock/recover.txt
+    ./minios deadlock detect tests/deadlock/clear.txt
+
+Start with process and resource counts, then Available, Allocation and
+Request in process order. Detection uses a temporary work vector. Only a
+victim's release changes the actual available resources. The victim owns
+the fewest units, with ties broken by highest process ID.
+
+Run `make test` for scheduler, synchronization, variant and resource tests.
+Run `make tsan` separately for the safe threaded examples on Ubuntu 24.04.
