@@ -1,9 +1,22 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -pthread
+CPPFLAGS = -D_POSIX_C_SOURCE=200809L
+SOURCES = $(wildcard src/*.c src/sync/*.c src/deadlock/*.c)
+HEADERS = $(wildcard src/*.h src/sync/*.h src/deadlock/*.h)
 
-minios: src/main.c
-	$(CC) $(CFLAGS) src/main.c -o minios
+minios: $(SOURCES) $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) -o $@
 
-.PHONY: test
+.PHONY: test clean tsan
 test: minios
 	python3 tests/run.py
+	python3 tests/b1.py
+
+minios-tsan: $(SOURCES) $(HEADERS)
+	$(CC) $(CPPFLAGS) $(CFLAGS) -g -O1 -fsanitize=thread -fno-pie -no-pie $(SOURCES) -o $@
+
+tsan: minios-tsan
+	MINIOS=./minios-tsan TSAN_OPTIONS=halt_on_error=1 python3 tests/b1.py --safe
+
+clean:
+	rm -f minios minios-tsan

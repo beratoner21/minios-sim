@@ -1,1 +1,3 @@
 /minios
+/minios-tsan
+__pycache__/

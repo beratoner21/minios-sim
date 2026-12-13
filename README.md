@@ -47,3 +47,15 @@ Trace output records process state transitions. CSV output contains a header
 and PID-sorted rows. A switch cost of one adds one idle tick on a direct
 change between processes. Comparison mode runs all five policies on the same
 workload and prints their aggregate metrics side by side.
+
+## B1 — Shared counter
+
+    ./minios sync race -t 4 -n 100000
+    ./minios sync race -t 4 -n 100000 --unsafe
+
+The main thread is one of the workers. With a mutex each read, increment and
+store forms a critical section. Without it two workers can read the same
+value and overwrite each other's increments. This intentionally races and
+has undefined behavior in C. A matching total does not prove safety.
+Run `python3 tests/b1.py --record` for five measurements per mode. The
+Ubuntu runs are in `docs/race.csv`. Only safe modes run under `make tsan`.
