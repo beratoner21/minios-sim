@@ -8,7 +8,9 @@
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
+#include <signal.h>
 #include <stdio.h>
+#include <unistd.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -345,8 +347,26 @@ static void run_schedule(Process *processes, size_t count, OutputMode mode, Poli
     }
 }
 
+/* A timed-out worker may hold a lock. Avoid stdio and exit handlers. */
+static void time_limit(int sig)
+{
+    (void)sig;
+    static const char message[] = "Command time limit reached\n";
+    ssize_t written = write(STDERR_FILENO, message, sizeof message - 1);
+    (void)written;
+    _exit(1);
+}
+
 int main(int argc, char *argv[])
 {
+    struct sigaction limit = {0};
+    limit.sa_handler = time_limit;
+    if (sigemptyset(&limit.sa_mask) || sigaction(SIGALRM, &limit, NULL)) {
+        perror("sigaction");
+        return 1;
+    }
+    alarm(29);  /* Leave a margin before the 30-second limit. */
+
     if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "race"))
         return sync_race_command(argc, argv);
     if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "pc"))

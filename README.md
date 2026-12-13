@@ -118,3 +118,22 @@ the fewest units, with ties broken by highest process ID.
 
 Run `make test` for scheduler, synchronization, variant and resource tests.
 Run `make tsan` separately for the safe threaded examples on Ubuntu 24.04.
+
+## Command time limit
+
+On Ubuntu, a process-wide alarm stops long runs after 29 seconds, leaving
+one second of margin. It adds no worker thread. To check this separately
+from the short test suite, run the following from the project root.
+
+    ./minios sync smokers -n 400000 --seed 7 > /dev/null
+    echo $?
+
+Expect a single error line, `Command time limit reached`, and exit status 1.
+The naive philosophers example still uses its own two-second watchdog.
+
+## ThreadSanitizer on Ubuntu
+
+The test runner uses `setarch -R` when supported to give only the
+instrumented test process a fixed address layout. System settings and the
+normal executable are unchanged. Each case runs once. A crash, sanitizer
+report or unexpected exit code fails the check.

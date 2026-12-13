@@ -21,5 +21,6 @@ else:
     if "--safe" not in sys.argv:
         race(True)
     for invalid in ("-t 65 -n 3", "-t 0 -n 2", "-t 2 -n a", "-t 2 -t 3 -n 2"):
-        run("sync race " + invalid, 1)
+        run("sync race " + invalid, 1,
+            stderr="Usage: ./minios sync race -t THREADS -n INCREMENTS [--unsafe]\n")
     print("PASS: B1 shared counter and argument validation")
