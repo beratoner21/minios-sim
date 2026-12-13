@@ -67,3 +67,15 @@ Ubuntu runs are in `docs/race.csv`. Only safe modes run under `make tsan`.
 Two counting semaphores track empty slots and available items. A mutex
 protects ring indices, counts and the operation log. The program checks
 each ID with a bitmap as well as checking the total count and checksum.
+
+## B3 — Dining philosophers
+
+    ./minios sync philo -n 5 -m 3 --strategy naive --seed 7
+    ./minios sync philo -n 5 -m 3 --strategy ordered --seed 7
+    ./minios sync philo -n 5 -m 3 --strategy waiter --seed 7
+
+The naive demonstration synchronizes the first left-fork pickups to
+reproduce circular wait. The watchdog reports held and awaited forks and
+returns 2 after two seconds without progress. Ordered acquisition prevents
+a cycle. The waiter leaves one seat free. Neither guarantees FIFO fairness.
+Compare the individual longest waits, which can vary between runs.
