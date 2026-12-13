@@ -11,12 +11,14 @@ minios: $(SOURCES) $(HEADERS)
 test: minios
 	python3 tests/run.py
 	python3 tests/b1.py
+	python3 tests/b2.py
 
 minios-tsan: $(SOURCES) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -g -O1 -fsanitize=thread -fno-pie -no-pie $(SOURCES) -o $@
 
 tsan: minios-tsan
 	MINIOS=./minios-tsan TSAN_OPTIONS=halt_on_error=1 python3 tests/b1.py --safe
+	MINIOS=./minios-tsan TSAN_OPTIONS=halt_on_error=1 python3 tests/b2.py --safe
 
 clean:
 	rm -f minios minios-tsan

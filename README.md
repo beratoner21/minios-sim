@@ -59,3 +59,11 @@ value and overwrite each other's increments. This intentionally races and
 has undefined behavior in C. A matching total does not prove safety.
 Run `python3 tests/b1.py --record` for five measurements per mode. The
 Ubuntu runs are in `docs/race.csv`. Only safe modes run under `make tsan`.
+
+## B2 — Producer and consumer
+
+    ./minios sync pc -p 2 -c 2 -b 1 -n 31 --seed 7
+
+Two counting semaphores track empty slots and available items. A mutex
+protects ring indices, counts and the operation log. The program checks
+each ID with a bitmap as well as checking the total count and checksum.

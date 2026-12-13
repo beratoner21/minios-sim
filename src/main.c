@@ -1,4 +1,5 @@
 #include "sync/race.h"
+#include "sync/pc.h"
 #include <ctype.h>
 #include <errno.h>
 #include <limits.h>
@@ -343,6 +344,8 @@ int main(int argc, char *argv[])
 {
     if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "race"))
         return sync_race_command(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "sync") && !strcmp(argv[2], "pc"))
+        return pc_command(argc, argv);
 
     int csv = 0;
     int show_trace = 0;
