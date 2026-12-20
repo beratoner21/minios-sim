@@ -1,0 +1,10 @@
+page=1 FAULT victim=- frames=[1 -]
+page=2 FAULT victim=- frames=[1 2]
+page=1 HIT victim=- frames=[1 2]
+page=3 FAULT victim=2 frames=[1 3]
+page=2 FAULT victim=3 frames=[1 2]
+page=2 HIT victim=- frames=[1 2]
+page=3 FAULT victim=1 frames=[3 2]
+References: 7
+Page faults: 5
+Hit ratio: 0.285714

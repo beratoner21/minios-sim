@@ -1,5 +1,6 @@
 #include "sched/sched.h"
 #include "mem/memory.h"
+#include "mem/page.h"
 #include "sync/race.h"
 #include "sync/pc.h"
 #include "sync/philo.h"
@@ -58,6 +59,8 @@ int main(int argc, char *argv[])
 
     if (argc >= 3 && !strcmp(argv[1], "mem") && !strcmp(argv[2], "alloc"))
         return alloc_command(argc, argv);
+    if (argc >= 3 && !strcmp(argv[1], "mem") && !strcmp(argv[2], "page"))
+        return page_command(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "sched"))
         return sched_command(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "fs")) {
