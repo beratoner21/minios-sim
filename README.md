@@ -1,8 +1,14 @@
 # MiniOS-Sim
 
 MiniOS-Sim is a C11 command-line operating systems simulator for CEN 302.
-Milestone 1 implements CPU scheduling with a simulated clock, independent I/O
-waits, and five scheduling policies.
+It combines CPU scheduling, thread synchronization, deadlock management
+and memory simulation. The integrated kernel (`run`) uses one clock for
+admission, Round Robin and resource requests.
+
+**Variant 26** · MLFQ, smokers, Next Fit and LFU. **Capstone** · Option 1,
+integrated kernel. **Bonuses** · None. This public repository omits the
+student number as directed by the project guide. Use your own number
+locally to generate your individual inputs.
 
 ## Build and test
 
@@ -12,6 +18,8 @@ builds with GCC and GNU Make. The test runner uses Python 3's standard library.
 ```bash
 make
 make test
+make asan
+make tsan
 ```
 
 The suite compares the simulator's output against the reference files in
@@ -82,7 +90,7 @@ Compare the individual longest waits, which can vary between runs.
 
 ## B4 — Variant and smokers
 
-Assigned picks: v=26, mlfq, smokers, next, lfu. Only smokers is due in M2.
+Assigned picks: v=26, mlfq, smokers, next, lfu.
 The commands below use the **course example** for the generator.
 
     ./minios variant 220201047
@@ -118,6 +126,61 @@ the fewest units, with ties broken by highest process ID.
 
 Run `make test` for scheduler, synchronization, variant and resource tests.
 Run `make tsan` separately for the safe threaded examples on Ubuntu 24.04.
+
+## MLFQ
+
+    ./minios sched -a mlfq tests/mlfq-worked.txt
+    ./minios sched -a mlfq --trace tests/mlfq-preempt.txt
+
+The scheduler in `src/sched` shares one event loop across the six policies.
+MLFQ uses two and four ticks in the first two queues and FCFS in the last.
+A full slice demotes the job. Higher-priority arrivals preempt it without
+demotion. On dispatch the job receives a fresh budget. The five-policy
+comparison stays separate from the variant.
+
+## D1 — Contiguous memory
+
+    ./minios mem alloc -a next -m 100 tests/mem/fits.txt
+    ./minios mem alloc -a first -m 10 tests/mem/merge.txt
+
+An allocation row is `A PID KB`. A free row is `F PID`. Use first, best,
+worst or next. Addresses are inclusive in the printed map. A failed
+request leaves the map and cursor unchanged. With no free space the
+reported external fragmentation ratio is zero.
+
+## D2 — Paging
+
+    ./minios mem page -a opt -f 2 -p 16 --trace tests/mem/addresses.txt
+    ./minios mem page -a lfu -f 3 --pages --trace tests/mem/pages.txt
+
+Use FIFO, LRU, OPT or LFU in lowercase. Supply a page size in bytes
+or pass page numbers with `--pages`. Frame indices start at zero.
+OPT breaks ties by lowest page number. LFU counts the load as one,
+forgets evicted counts and breaks ties by earliest load.
+With three frames, the course string yields 15, 12, 9 and 13 faults
+respectively. On `tests/mem/anomaly.txt`, FIFO goes from 9 to 10 faults
+when the frame count grows from three to four.
+
+## Integrated kernel
+
+    ./minios run tests/run/check.txt
+    ./minios run tests/run/order.txt
+
+The first three rows declare MEM in KB, RES totals and QUANTUM.
+Each job declares PID, arrival, memory size, maximum claims and a sequence
+of CPU bursts separated by REQ or REL vectors. The head of NEW must fit.
+The kernel completes the current CPU action, retries blocked jobs after
+releases, admits jobs, requeues the expired runner and dispatches in that
+order. For the course input, completion times are 7, 12 and 13. Blocked
+times are 0, 3 and 1. Waiting for admission does not count as blocked time.
+
+## Checks and experiments
+
+`make asan` repeats the tests under AddressSanitizer and UndefinedBehaviorSanitizer.
+`make tsan` checks the safe thread modes. The intentional race and naive
+deadlock demonstrations are excluded from ThreadSanitizer. CPU-heavy
+and I/O-heavy inputs for the report live in `tests/experiments/`.
+The unassigned policies and `fs` return status 1 and print `not implemented`.
 
 ## Command time limit
 

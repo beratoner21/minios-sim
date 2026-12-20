@@ -1,0 +1,9 @@
+# Long jobs competing with later short jobs
+P1 0 4 31
+P2 0 3 22
+P3 1 2 18
+P4 3 1 11
+P5 3 0 5
+P6 6 0 6
+P7 7 2 21
+P8 8 0 4
