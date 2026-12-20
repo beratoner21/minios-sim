@@ -10,6 +10,11 @@ integrated kernel. **Bonuses** · None. This public repository omits the
 student number as directed by the project guide. Use your own number
 locally to generate your individual inputs.
 
+## Demo and report
+
+- [Watch the Ubuntu demo (4:30)](https://drive.google.com/file/d/19IbmXgeC8VnxRu7DVDpdaloUW1ROtWmD/view?usp=sharing) — Build from a fresh clone, run the tests and see each module and the integrated kernel in action.
+- [Read the project report (PDF, 10 pages)](docs/REPORT.pdf) — Design decisions, scheduling and memory experiments, synchronization results and deadlock recovery.
+
 ## Build and test
 
 On Ubuntu 24.04, run the following from the repository root. The simulator
