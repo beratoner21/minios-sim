@@ -1,8 +1,8 @@
 CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -pthread
 CPPFLAGS = -D_POSIX_C_SOURCE=200809L
-SOURCES = $(wildcard src/*.c src/sync/*.c src/deadlock/*.c src/sched/*.c)
-HEADERS = $(wildcard src/*.h src/sync/*.h src/deadlock/*.h src/sched/*.h)
+SOURCES = $(wildcard src/*.c src/sync/*.c src/deadlock/*.c src/sched/*.c src/mem/*.c)
+HEADERS = $(wildcard src/*.h src/sync/*.h src/deadlock/*.h src/sched/*.h src/mem/*.h src/common/*.h)
 
 minios: $(SOURCES) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) $(SOURCES) -o $@
@@ -17,6 +17,7 @@ test: minios
 	python3 tests/c1.py
 	python3 tests/c2.py
 	python3 tests/mlfq.py
+	python3 tests/alloc.py
 
 minios-tsan: $(SOURCES) $(HEADERS)
 	$(CC) $(CPPFLAGS) $(CFLAGS) -g -O1 -fsanitize=thread -fno-pie -no-pie $(SOURCES) -o $@

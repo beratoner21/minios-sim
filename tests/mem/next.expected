@@ -1,0 +1,9 @@
+[0-5 A][6-9 FREE]
+[0-9 FREE]
+[0-5 FREE][6-8 B][9-9 FREE]
+[0-3 C][4-5 FREE][6-8 B][9-9 FREE]
+Failed requests: 0
+Total free: 3
+Largest hole: 2
+Holes: 2
+External fragmentation: 0.333333
