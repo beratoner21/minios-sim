@@ -2,7 +2,7 @@
 #include "state.h"
 #include <stdlib.h>
 
-static void transfer(State *s, int id, long long *r, int sign)
+void transfer(State *s, int id, long long *r, int sign)
 {
     for (int j = 0; j < s->m; j++) {
         int k = id*s->m+j;
@@ -12,16 +12,16 @@ static void transfer(State *s, int id, long long *r, int sign)
     }
 }
 
-static const char *decide(State *s, int id, long long *r)
+Decision bank_request(State *s, int id, long long *r)
 {
     for (int j = 0; j < s->m; j++)
-        if (r[j] > s->need[id*s->m+j]) return "DENIED: exceeds need";
+        if (r[j] > s->need[id*s->m+j]) return EXCEEDS;
     for (int j = 0; j < s->m; j++)
-        if (r[j] > s->available[j]) return "WAIT: resources not available";
+        if (r[j] > s->available[j]) return UNAVAILABLE;
     transfer(s, id, r, 1);
-    if (completion_order(s, 0) == s->n) return "GRANTED";
+    if (completion_order(s, 0) == s->n) return GRANT;
     transfer(s, id, r, -1);
-    return "DENIED: unsafe state";
+    return UNSAFE;
 }
 
 int bank_command(int argc, char **argv)
@@ -52,9 +52,11 @@ int bank_command(int argc, char **argv)
         for (int i = 0; i < s.n; i++) printf(" T%d", s.order[i]);
         putchar('\n');
     }
+    const char *message[] = {"GRANTED", "DENIED: exceeds need",
+                             "WAIT: resources not available", "DENIED: unsafe state"};
     int id;
     while ((id = next_request(&s, file, r)) >= 0)
-        puts(decide(&s, id, r));
+        puts(message[bank_request(&s, id, r)]);
     free(r);
     free_state(&s);
     fclose(file);

@@ -1,0 +1,11 @@
+t=2 P1 ADMITTED [0-6]
+t=4 P1 TERMINATED
+t=4 P2 ADMITTED [0-7]
+t=4 P3 ADMITTED [8-9]
+t=5 P2 ERROR
+t=6 P3 TERMINATED
+| IDLE 0-2 | P1 2-4 | P2 4-5 | P3 5-6 |
+PID Arrival Admission Completion Blocked
+P1 2 2 4 0
+P2 3 4 5 0
+P3 3 4 6 0

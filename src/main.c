@@ -1,6 +1,7 @@
 #include "sched/sched.h"
 #include "mem/memory.h"
 #include "mem/page.h"
+#include "run/kernel.h"
 #include "sync/race.h"
 #include "sync/pc.h"
 #include "sync/philo.h"
@@ -63,6 +64,8 @@ int main(int argc, char *argv[])
         return page_command(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "sched"))
         return sched_command(argc, argv);
+    if (argc >= 2 && !strcmp(argv[1], "run"))
+        return run_command(argc, argv);
     if (argc >= 2 && !strcmp(argv[1], "fs")) {
         fputs("not implemented\n", stderr);
         return 1;
