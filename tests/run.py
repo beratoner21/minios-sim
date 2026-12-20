@@ -2,10 +2,9 @@
 import csv
 import os
 from pathlib import Path
-import subprocess
 import sys
 
-from check import run
+from check import checked, run
 
 cases = [
     ("FCFS I/O", "-a fcfs", "io", "io"),
@@ -25,12 +24,9 @@ cases = [
 
 def check_case(label, command, code, stdout, stderr):
     try:
-        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
-        passed = (result.returncode, result.stdout, result.stderr) == (code, stdout, stderr)
-        if not passed:
-            print(f"Expected: exit={code}, stdout={stdout!r}, stderr={stderr!r}")
-            print(f"Actual: exit={result.returncode}, stdout={result.stdout!r}, stderr={result.stderr!r}")
-    except (OSError, subprocess.TimeoutExpired) as error:
+        checked(command, code, stderr, stdout)
+        passed = True
+    except SystemExit as error:
         print(error)
         passed = False
     print(f"{'PASS' if passed else 'FAIL'}: {label}")
@@ -54,7 +50,7 @@ def expect(label, actual, expected):
     results.append(passed)
     print(f"{'PASS' if passed else 'FAIL'}: {label}")
     if not passed:
-        print(f"Expected {expected!r}, got {actual!r}")
+        print(f"FAIL [TEST_FAILURE] {label}: expected {expected!r}, got {actual!r}")
 
 
 # P1 enters I/O first but becomes ready while P2 is finishing its last CPU burst.

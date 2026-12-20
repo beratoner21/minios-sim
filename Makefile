@@ -14,6 +14,7 @@ test: minios
 	python3 tests/b2.py
 	python3 tests/b3.py
 	python3 tests/b4.py
+	python3 tests/diagnostics.py
 	python3 tests/c1.py
 	python3 tests/c2.py
 	python3 tests/mlfq.py
