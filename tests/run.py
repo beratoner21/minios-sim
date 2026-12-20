@@ -1,5 +1,6 @@
 """Run the M1 reference cases from the repository root."""
 import csv
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -38,13 +39,13 @@ def check_case(label, command, code, stdout, stderr):
 
 results = []
 for label, options, workload, reference in cases:
-    command = ["./minios", "sched", *options.split(), f"tests/sched-{workload}.txt"]
+    command = [os.getenv("MINIOS", "./minios"), "sched", *options.split(), f"tests/sched-{workload}.txt"]
     expected = Path(f"tests/sched-{reference}.expected").read_text(encoding="utf-8")
     results.append(check_case(label, command, code=0, stdout=expected, stderr=""))
 
 results.append(check_case(
     "Reject workload ending in I/O",
-    ["./minios", "sched", "-a", "fcfs", "tests/sched-invalid-last-io.txt"],
+    [os.getenv("MINIOS", "./minios"), "sched", "-a", "fcfs", "tests/sched-invalid-last-io.txt"],
     code=1, stdout="", stderr="Invalid process row\n",
 ))
 
